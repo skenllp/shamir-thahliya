@@ -177,3 +177,4 @@ body:not(.locked) .fabs{opacity:1;pointer-events:auto}
 .fab .ic-pause{display:none}
 #audioBtn[aria-pressed="true"] .ic-pause{display:inline}
 #audioBtn[aria-pressed="true"] .ic-play{display:none}
+#audioBtn{position:fixed;left:max(.9rem,env(safe-area-inset-left));bottom:calc(var(--sb) + .9rem)}
