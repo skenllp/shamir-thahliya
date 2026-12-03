@@ -30,8 +30,8 @@ h2{font:300 clamp(2.1rem,9.5vw,3.4rem)/1.15 var(--serif);margin:.5rem 0 .9rem}
 .hair{display:block;width:44px;height:1px;background:var(--gold);margin:1.2rem auto;opacity:.7}
 
 /* ---------- cover (opening video) ---------- */
-#intro{position:fixed;inset:0;z-index:100;height:100svh;display:grid;place-items:center;overflow:hidden;background:#F0E7D3;transition:opacity .9s ease,visibility 0s .9s;visibility:visible}
-.vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#F0E7D3}
+#intro{position:fixed;inset:0;z-index:100;height:100svh;display:grid;place-items:center;overflow:hidden;background:#F2E8D4;transition:opacity .9s ease,visibility 0s .9s;visibility:visible}
+.vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#F2E8D4}
 .open{position:absolute;z-index:2;left:50%;top:58%;translate:-50% 0;min-height:50px;padding:.95rem 2.2rem;background:var(--ink);border:0;color:#fff;font:500 .66rem var(--sans);letter-spacing:.28em;text-transform:uppercase;cursor:pointer;transition:opacity .4s}
 .open:active{opacity:.75}
 .skip{position:absolute;z-index:2;top:calc(var(--st) + .9rem);right:1rem;min-height:40px;padding:.5rem 1.1rem;background:rgba(255,253,248,.8);border:1px solid var(--gold-l);color:var(--muted);font:400 .62rem var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
@@ -170,3 +170,11 @@ body:not(.locked) .fabs{opacity:1;pointer-events:auto}
 #audioBtn[aria-pressed="true"] .ic-pause{display:inline}
 #audioBtn[aria-pressed="true"] .ic-play{display:none}
 #audioBtn{position:fixed;left:max(.9rem,env(safe-area-inset-left));bottom:calc(var(--sb) + .9rem)}
+
+/* hero scroll arrow */
+.scroll{position:absolute;left:50%;bottom:calc(var(--sb) + 1.6rem);translate:-50% 0;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;background:rgba(255,253,248,.85);color:var(--gold-d);text-decoration:none;z-index:2;opacity:0;transition:opacity .8s 1.8s}
+.started .scroll{opacity:1}
+html:not(.js) .scroll{opacity:1}
+.scroll svg{animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+@media(max-height:560px){.scroll{display:none}}

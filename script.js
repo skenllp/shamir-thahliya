@@ -81,10 +81,10 @@
 
   /* ---------- add to calendar ---------- */
   $('#calBtn').addEventListener('click', function () {
-    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Shamir and Thahliya//Nikah//EN', 'BEGIN:VEVENT',
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Thahliya and Shamir//Nikah//EN', 'BEGIN:VEVENT',
       'UID:nikah-20261226@shamir-thahliya', 'DTSTAMP:20260101T000000Z',
       'DTSTART:20261226T103000Z', 'DTEND:20261226T123000Z',
-      'SUMMARY:Nikah of Shamir Ashraf & Thahliya Haris',
+      'SUMMARY:Nikah of Thahliya Haris & Shamir Ashraf',
       'LOCATION:Puthiya Palli\\, Kanhirode\\, Kudukkimotta',
       'DESCRIPTION:Directions: https://maps.app.goo.gl/mjhNUjpUNkHUqvSq9',
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
@@ -99,7 +99,7 @@
   var toast = $('#toast');
   function say(t) { toast.textContent = t; setTimeout(function () { toast.textContent = ''; }, 3000); }
   function shareIt() {
-    var data = { title: 'Shamir Ashraf & Thahliya Haris | Wedding Invitation', text: 'You are invited to the wedding of Shamir & Thahliya — 26 December 2026.', url: location.href };
+    var data = { title: 'Thahliya Haris & Shamir Ashraf | Wedding Invitation', text: 'You are invited to the wedding of Thahliya & Shamir — 26 December 2026.', url: location.href };
     if (navigator.share) { navigator.share(data).catch(function () {}); return; }
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(data.url).then(function () { say('Link copied'); }, wa);
