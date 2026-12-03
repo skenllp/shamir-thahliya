@@ -173,3 +173,7 @@ body:not(.locked) .fabs{opacity:1;pointer-events:auto}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .h-in,.reveal{opacity:1;transform:none}
 }
+
+.fab .ic-pause{display:none}
+#audioBtn[aria-pressed="true"] .ic-pause{display:inline}
+#audioBtn[aria-pressed="true"] .ic-play{display:none}

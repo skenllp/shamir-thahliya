@@ -2,6 +2,26 @@
   'use strict';
   var $ = function (s) { return document.querySelector(s); };
 
+  /* ---------- music: starts on the "Tap to open" tap, toggle button controls it ---------- */
+  var audio = $('#bgAudio'), abtn = $('#audioBtn'), fade;
+  function setBtn(on) {
+    abtn.setAttribute('aria-pressed', String(on));
+    abtn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
+  }
+  function startMusic() {
+    audio.volume = 0;
+    var pr = audio.play();
+    if (pr && pr.then) pr.then(function () {
+      setBtn(true); clearInterval(fade);
+      fade = setInterval(function () { audio.volume = Math.min(.6, audio.volume + .03); if (audio.volume >= .6) clearInterval(fade); }, 120);
+    }, function () { setBtn(false); });
+  }
+  abtn.addEventListener('click', function () {
+    if (audio.paused) { audio.volume = .6; audio.play().then(function () { setBtn(true); }, function () {}); }
+    else { audio.pause(); setBtn(false); }
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && !audio.paused) { audio.pause(); setBtn(false); } });
+
   /* ---------- cover ---------- */
   var intro = $('#intro'), opened = false;
   function enter() {
@@ -12,6 +32,7 @@
   function openCover() {
     if (opened || !intro) return;
     opened = true;
+    startMusic();
     intro.classList.add('opening');
     setTimeout(function () { document.documentElement.classList.add('started'); }, 700);
     setTimeout(function () { intro.classList.add('done'); enter(); }, 1700);
