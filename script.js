@@ -22,22 +22,38 @@
   });
   document.addEventListener('visibilitychange', function () { if (document.hidden && !audio.paused) { audio.pause(); setBtn(false); } });
 
-  /* ---------- cover ---------- */
-  var intro = $('#intro'), opened = false;
+  /* ---------- cover: opening video ---------- */
+  var intro = $('#intro'), vid = $('#introVid'), opened = false, finished = false;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function enter() {
     document.body.classList.remove('locked');
     document.documentElement.classList.add('started');
     window.scrollTo(0, 0);
   }
+  function finish() {
+    if (finished) return;
+    finished = true;
+    intro.classList.add('opening');
+    setTimeout(function () { document.documentElement.classList.add('started'); }, 350);
+    setTimeout(function () { intro.classList.add('done'); enter(); try { vid.pause(); } catch (e) {} }, 1000);
+  }
   function openCover() {
     if (opened || !intro) return;
     opened = true;
     startMusic();
-    intro.classList.add('opening');
-    setTimeout(function () { document.documentElement.classList.add('started'); }, 700);
-    setTimeout(function () { intro.classList.add('done'); enter(); }, 1700);
+    if (reduce) { finish(); return; }
+    intro.classList.add('playing');
+    $('#skipBtn').hidden = false;
+    vid.addEventListener('ended', function () { setTimeout(finish, 900); });
+    vid.addEventListener('error', finish);
+    var pr = vid.play();
+    if (pr && pr.catch) pr.catch(finish);
+    setTimeout(finish, 14000);                       // safety net
   }
-  if (intro) { $('#openBtn').addEventListener('click', openCover); } else { enter(); }
+  if (intro) {
+    $('#openBtn').addEventListener('click', openCover);
+    $('#skipBtn').addEventListener('click', finish);
+  } else { enter(); }
 
   /* ---------- scroll reveal ---------- */
   var items = document.querySelectorAll('.reveal');

@@ -32,17 +32,11 @@
 <symbol id="skyline" viewBox="0 0 800 140"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M0 136h800"/><path d="M330 136V86c0-8 6-12 12-14 0-26 24-44 58-62 34 18 58 36 58 62 6 2 12 6 12 14v50"/><path d="M400 10V0M396 4h8M372 136V104a28 28 0 0 1 56 0v32"/><path d="M270 136V70c0-14 10-22 20-30 10 8 20 16 20 30v66M490 136V70c0-14 10-22 20-30 10 8 20 16 20 30v66"/><path d="M208 136V50l7-10 7 10v86M192 50h46M208 40V24M578 136V50l7-10 7 10v86M562 50h46M585 40V24"/><path d="M150 136V92c0-10 8-16 18-22 10 6 18 12 18 22v44M614 136V92c0-10 8-16 18-22 10 6 18 12 18 22v44"/><path d="M70 136V60l6-9 6 9v76M60 60h32M718 136V60l6-9 6 9v76M708 60h32"/></g></symbol>
 </defs></svg>
 
-<!-- COVER -->
+<!-- COVER: opening video -->
 <div id="intro" role="dialog" aria-label="Wedding invitation">
-  <div class="door dl" aria-hidden="true"></div>
-  <div class="door dr" aria-hidden="true"></div>
-  <div class="cover">
-    <img class="mono-img" src="assets/monogram.webp" width="300" height="303" alt="S and T monogram">
-    <img class="bism-img" src="assets/bismillah.webp" width="560" height="157" alt="Bismillah ir-Rahman ir-Rahim">
-    <p class="trans">In the name of Allah, the Most Compassionate, the Most Merciful</p>
-    <p class="eyebrow">You are cordially invited</p>
-    <button class="open" id="openBtn" type="button">Tap to open</button>
-  </div>
+  <video id="introVid" class="vid" src="assets/opening.mp4" poster="assets/opening-poster.webp" muted playsinline preload="auto" width="576" height="1024" aria-hidden="true"></video>
+  <button class="open" id="openBtn" type="button">Open Invitation</button>
+  <button class="skip" id="skipBtn" type="button" hidden>Skip</button>
 </div>
 
 <audio id="bgAudio" src="assets/music.mp3" loop preload="none"></audio>
