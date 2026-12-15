@@ -71,7 +71,7 @@ html:not(.js) .reveal{opacity:1;transform:none}
 
 /* ---------- invitation card ---------- */
 .card-sec{background:linear-gradient(rgba(243,236,220,.75),rgba(243,236,220,.75)),var(--pat),var(--paper)}
-.invite{position:relative;max-width:440px;margin:0 auto;padding:3.2rem 1.6rem 0;background:var(--off);border:1px solid var(--gold);outline:1px dotted var(--gold-l);outline-offset:-8px;box-shadow:0 20px 50px -30px var(--gold-d);overflow:hidden}
+.invite{position:relative;max-width:440px;margin:0 auto;padding:3.2rem 1.6rem 3rem;background:var(--off);border:1px solid var(--gold);outline:1px dotted var(--gold-l);outline-offset:-8px;box-shadow:0 20px 50px -30px var(--gold-d);overflow:hidden}
 .invite .fl{width:clamp(110px,34vw,150px);z-index:0}
 .invite>*:not(.fl){position:relative;z-index:1}
 .bism-card{width:210px;height:auto;margin:1.2rem auto .2rem}
@@ -86,7 +86,6 @@ html:not(.js) .reveal{opacity:1;transform:none}
 .yy{font:400 1.1rem var(--serif);letter-spacing:.3em;color:var(--muted);padding-left:.3em}
 .wd{font:500 .62rem var(--sans);letter-spacing:.26em;text-transform:uppercase;margin-top:.7rem;color:var(--ink)}
 .blessing{font:italic 400 1rem/1.6 var(--serif);color:var(--muted);max-width:19rem;margin:1.4rem auto 0}
-.inv-sky{width:112%;margin:1.2rem -6% 0;height:auto;aspect-ratio:800/140;color:var(--gold-l);opacity:.9}
 
 /* ---------- couple ---------- */
 .couple{background:linear-gradient(rgba(250,247,240,0),rgba(255,253,248,.7)),var(--paper)}
@@ -134,14 +133,13 @@ html:not(.js) .reveal{opacity:1;transform:none}
 @media(min-width:760px){.ev-grid{grid-template-columns:1fr 1fr;gap:1.6rem}}
 
 /* ---------- thank you ---------- */
-.thanks{background:linear-gradient(rgba(250,247,240,0),#F1E5C6),var(--paper);padding-top:15.5rem;padding-bottom:calc(var(--sb) + 17rem)}
+.thanks{background:linear-gradient(rgba(250,247,240,0),#F1E5C6),var(--paper);padding-top:15.5rem;padding-bottom:calc(var(--sb) + 7rem)}
 .lantern{position:absolute;top:0;left:50%;margin-left:-34px;width:68px;height:auto;transform-origin:50% 0;animation:swing 6s ease-in-out infinite;z-index:1;pointer-events:none}
 @keyframes swing{0%,100%{rotate:-1.6deg}50%{rotate:1.6deg}}
 .dua{font-size:clamp(1.4rem,6vw,1.9rem)}
 .signoff{font:300 clamp(2.2rem,10vw,3.2rem)/1.2 var(--serif);margin-top:.2rem}
 .signoff i{color:var(--gold);font-weight:300}
 .toast{min-height:1.3rem;margin-top:.7rem;font:400 .75rem var(--sans);color:var(--gold-d)}
-.skyline{position:absolute;left:50%;bottom:3.4rem;translate:-50% 0;width:min(110%,860px);height:auto;aspect-ratio:800/140;color:var(--gold);opacity:.85;z-index:-1}
 .band{position:absolute;left:0;right:0;bottom:calc(var(--sb) + 2.2rem);height:14px;background:radial-gradient(circle at 7px 7px,transparent 2.5px,var(--gold) 3px,var(--gold) 3.6px,transparent 4px) 0 0/16px 14px repeat-x;opacity:.7;z-index:-1}
 .made{position:absolute;left:0;right:0;bottom:calc(var(--sb) + .6rem);font:400 .6rem var(--sans);letter-spacing:.16em;color:var(--muted)}
 
